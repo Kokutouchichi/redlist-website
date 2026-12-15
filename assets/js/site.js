@@ -70,46 +70,30 @@
     vids.forEach(function (v) { vidObs.observe(v); });
   }
 
-  /* ---------- Meet Redline: vertical cards that slide left ---------- */
-  var track = $("[data-slider]");
-  if (track) {
-    var cards = $$(".op-card", track);
-    var curEl = $("[data-slider-cur]");
-    var active = 0;
-    var pad = function (n) { return ("0" + (n + 1)).slice(-2); };
-    var setActive = function (n, scroll) {
-      n = (n + cards.length) % cards.length;
-      // width of a collapsed card, measured before classes change (cards animate their width)
-      var ref = cards[(n + 1) % cards.length] === cards[active] ? cards[(n + 2) % cards.length] : cards[(n + 1) % cards.length];
-      var baseW = ref.getBoundingClientRect().width;
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      active = n;
-      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === n); c.setAttribute("aria-current", i === n ? "true" : "false"); });
-      if (curEl) curEl.textContent = pad(n);
-      if (scroll) {
-        // slide the card to the left edge, using its final position (every card before it is collapsed)
-        var left = cards[0].offsetLeft + n * (baseW + gap) - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
-        track.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
-      }
+  /* ---------- Meet Redline: slanted slots that expand to the left ---------- */
+  var squad = $("[data-squad]");
+  if (squad) {
+    var slots = $$(".slot", squad);
+    var tabsS = slots.map(function (sl) { return $(".slot-tab", sl); });
+    var openSlot = function (n, focus) {
+      n = (n + slots.length) % slots.length;
+      slots.forEach(function (sl, i) {
+        var on = i === n;
+        sl.classList.toggle("is-open", on);
+        tabsS[i].setAttribute("aria-selected", on ? "true" : "false");
+        tabsS[i].tabIndex = on ? -1 : 0;
+      });
+      if (focus) tabsS[n].focus({ preventScroll: true });
     };
-    $("[data-slider-prev]").addEventListener("click", function () { setActive(active - 1, true); });
-    $("[data-slider-next]").addEventListener("click", function () { setActive(active + 1, true); });
-    cards.forEach(function (c, i) { c.addEventListener("click", function () { if (i !== active) setActive(i, true); }); });
-    track.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); setActive(active + 1, true); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); setActive(active - 1, true); }
+    tabsS.forEach(function (t, i) { t.addEventListener("click", function () { openSlot(i); }); });
+    squad.addEventListener("keydown", function (e) {
+      var cur = slots.findIndex(function (sl) { return sl.classList.contains("is-open"); });
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); openSlot(cur + 1, true); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); openSlot(cur - 1, true); }
     });
-    // when the visitor swipes or drags, the card snapped to the left edge becomes active
-    var settle = null;
-    track.addEventListener("scroll", function () {
-      clearTimeout(settle);
-      settle = setTimeout(function () {
-        var edge = track.scrollLeft + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
-        var best = 0, bestD = Infinity;
-        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - edge); if (d < bestD) { bestD = d; best = i; } });
-        if (best !== active) setActive(best, false);
-      }, 140);
-    }, { passive: true });
+    // load every slot's art up front so opening one is instant
+    $$(".slot img", squad).forEach(function (img) { img.loading = "eager"; });
+    openSlot(0);
   }
 
   /* ---------- Hear Redline audio player (user-initiated only) ---------- */

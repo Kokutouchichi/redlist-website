@@ -19,10 +19,10 @@ Hosted on Vercel (Hobby). Every push to `main` goes live; every pull request get
 
 - **Discord / email signup / Steam**: fill in `assets/js/config.js`. Empty values keep the button in "coming soon" mode, and the Steam button in the hero stays hidden until `steamUrl` is set. Never put grant-build links here.
 - **Gameplay clips**: export short silent loops (3 to 8 s, MP4 H.264, about 1280px wide, under ~4 MB), put them in `assets/clips/`, and set `data-src="/assets/clips/name.mp4"` on the matching `<video>` in `index.html`. Clips only load and play while on screen. Change `data-label` on the `.clip` (e.g. "Prototype footage", "In-engine") so prototype footage stays labelled.
-- **Meet Redline**: one `.op-card` per member (Headlock, Mamlambo, Mochi, Velvet). Edit the callsign, stage/field roles and bio, and swap the image for a tall portrait render (about 2:5) when turnarounds are ready. When stage names are picked, add them and update the note under the cards.
-- **Music**: files live in `assets/audio/`; each track `<li>` has `data-src` and optional `data-art`. Nothing plays until the visitor clicks. The hero "Play intro" button plays the track with `data-id="after-dark"`.
+- **Meet Redline**: one `.slot` per member (Headlock, Mamlambo, Mochi, Velvet) inside a fixed slanted strip. Collapsed slots show `assets/img/members/<name>-portrait.jpg` (face from the character sheet); the open slot shows `<name>-action.jpg`. Tweak `object-position` on the action `<img>` to reframe, and `--accent` on each slot for its colour. Edit callsign, roles and bio inside `.slot-body`.
+- **Music**: files live in `assets/audio/`; each track `<li>` has `data-src` and optional `data-art`. Nothing plays until the visitor clicks. The hero play button plays the track whose `data-id` matches its `data-intro-play` (currently `redline-sample`).
   Current excerpts (2 s fade in, 4 s fade out, 160 kbps), cut from the full masters:
-  - Take It to the Redline: 3:16 to 3:56
+  - Take It to the Redline: sample supplied by the team (also on the hero play button)
   - Three Go In, Four Come Out: 3:04 to 3:46
   - Count Again: 2:16 to 2:56
   - After Dark: full track (intro)
