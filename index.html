@@ -45,6 +45,7 @@
       <span>REDLIST</span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#story">Story</a>
       <a href="#gameplay">Gameplay</a>
       <a href="#redline">Meet Redline</a>
       <a href="#music">Music</a>
@@ -91,7 +92,12 @@
           <a class="btn btn-ghost btn-lg" href="#follow" data-link="steamUrl" data-hide-when-empty>Wishlist on Steam</a>
         </div>
       </div>
-      <a class="scroll-cue" href="#gameplay" aria-label="Scroll to gameplay"><span></span></a>
+      <button type="button" class="intro-play" data-intro-play="after-dark" aria-label="Play the intro song, After Dark">
+        <span class="intro-ico" aria-hidden="true"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4v16l13-8z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span>
+        <span class="intro-txt"><small>Play intro</small>After Dark</span>
+        <span class="intro-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <a class="scroll-cue" href="#story" aria-label="Scroll to gameplay"><span></span></a>
     </section>
 
     <!-- ============ TICKER ============ -->
@@ -103,6 +109,25 @@
         <span>PROTECT</span><i></i><span>EXTRACT</span><i></i><span>ELIMINATE</span><i></i>
       </div>
     </div>
+
+    <!-- ============ THE REDLIST (premise) ============ -->
+    <section class="section premise" id="story">
+      <div class="premise-grid">
+        <div>
+          <p class="eyebrow">// The REDLIST</p>
+          <h2 class="title">The world's most<br><em>trusted list.</em></h2>
+        </div>
+        <div class="premise-copy">
+          <p>The REDLIST is a classified international register of people whose knowledge, influence or access makes them too important to lose. No single government can add a name or take one off.</p>
+          <p>Redline are the operatives who carry out its orders, between sold-out shows, in a world a few years from now where the most dangerous technology is kept out of sight.</p>
+        </div>
+      </div>
+      <ol class="directives">
+        <li><span>01</span><b>Protect</b><p>Keep the person on the list safe, and keep what they know out of the wrong hands.</p></li>
+        <li><span>02</span><b>Extract</b><p>If protection fails, get them out of the compromised environment.</p></li>
+        <li><span>03</span><b>Eliminate</b><p>If extraction is impossible, the final contingency.</p></li>
+      </ol>
+    </section>
 
     <!-- ============ GAMEPLAY FEATURES ============
          To add a clip: drop a short looping MP4/WebM (3–8 s, no audio, ~1280px wide)
@@ -158,91 +183,96 @@
             <video muted loop playsinline preload="none" data-src="" aria-label="Stealth clip"></video>
             <div class="clip-placeholder"><span class="clip-note">Stealth clip</span></div>
           </div>
-          <figcaption><b>Stay in the dark</b>Light is the enemy. Shadows are cover.</figcaption>
+          <figcaption><b>Darkness is a tool</b>Light and sound give you away. Shadows and storms cover you.</figcaption>
         </figure>
         <figure class="mini reveal">
           <div class="clip clip-sm" data-label="Prototype">
             <video muted loop playsinline preload="none" data-src="" aria-label="Traversal clip"></video>
             <div class="clip-placeholder"><span class="clip-note">Traversal clip</span></div>
           </div>
-          <figcaption><b>Take the other way in</b>Vents, ledges and back doors.</figcaption>
+          <figcaption><b>Movement is stealth</b>Ledges, ladders, bars and ziplines open routes the guards never watch.</figcaption>
         </figure>
         <figure class="mini reveal">
           <div class="clip clip-sm" data-label="Prototype">
             <video muted loop playsinline preload="none" data-src="" aria-label="Hacking clip"></video>
             <div class="clip-placeholder"><span class="clip-note">Hacking clip</span></div>
           </div>
-          <figcaption><b>Steal the intel</b>Crack terminals, then plan your exit.</figcaption>
+          <figcaption><b>Knowledge first</b>Watch the routines, crack the terminals, then make your move.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============ MEET REDLINE (sliding banner) ============
-         One .member per idol. Swap name, role, bio and image paths.
-         data-operative: optional path to labeled operative concept art / in-engine model.
-         Keep bios short and spoiler-free. -->
-    <section class="section redline" id="redline" aria-roledescription="carousel" aria-label="Meet Redline">
-      <div class="section-head">
-        <p class="eyebrow">// Meet Redline</p>
-        <h2 class="title">Four idols.<br><em>One list.</em></h2>
+    <!-- ============ MEET REDLINE (vertical cards that slide left) ============
+         One .op-card per member, in order. Swap callsign, roles, bio and image.
+         Images are tall portraits (about 2:5). Keep bios short and spoiler-free. -->
+    <section class="section redline" id="redline" aria-label="Meet Redline">
+      <div class="section-head redline-head">
+        <div>
+          <p class="eyebrow">// Meet Redline</p>
+          <h2 class="title">Four idols.<br><em>One list.</em></h2>
+        </div>
+        <div class="slider-nav">
+          <span class="slider-count"><b data-slider-cur>01</b> / 04</span>
+          <button type="button" class="slider-btn" data-slider-prev aria-label="Previous member">‹</button>
+          <button type="button" class="slider-btn" data-slider-next aria-label="Next member">›</button>
+        </div>
       </div>
 
-      <div class="banner" data-banner>
-        <div class="banner-stage">
-          <article class="member is-active" data-operative="" aria-roledescription="slide" aria-label="1 of 4">
-            <div class="member-art"><img src="/assets/img/members/member-01.jpg" alt="Redline member 01, idol visual" loading="lazy" width="410" height="941"></div>
-            <div class="member-info">
-              <span class="member-index">01 / 04</span>
-              <h3 class="member-name is-placeholder">Member Name</h3>
-              <p class="member-role">Position · Specialty <span class="ph">placeholder</span></p>
-              <p class="member-bio is-placeholder">Short, spoiler-free bio goes here. One or two lines on her stage persona and what she brings to an operation.</p>
-            </div>
-          </article>
-          <article class="member" data-operative="" aria-roledescription="slide" aria-label="2 of 4">
-            <div class="member-art"><img src="/assets/img/members/member-02.jpg" alt="Redline member 02, idol visual" loading="lazy" width="380" height="941"></div>
-            <div class="member-info">
-              <span class="member-index">02 / 04</span>
-              <h3 class="member-name is-placeholder">Member Name</h3>
-              <p class="member-role">Position · Specialty <span class="ph">placeholder</span></p>
-              <p class="member-bio is-placeholder">Short, spoiler-free bio goes here. One or two lines on her stage persona and what she brings to an operation.</p>
-            </div>
-          </article>
-          <article class="member" data-operative="" aria-roledescription="slide" aria-label="3 of 4">
-            <div class="member-art"><img src="/assets/img/members/member-03.jpg" alt="Redline member 03, idol visual" loading="lazy" width="360" height="941"></div>
-            <div class="member-info">
-              <span class="member-index">03 / 04</span>
-              <h3 class="member-name is-placeholder">Member Name</h3>
-              <p class="member-role">Position · Specialty <span class="ph">placeholder</span></p>
-              <p class="member-bio is-placeholder">Short, spoiler-free bio goes here. One or two lines on her stage persona and what she brings to an operation.</p>
-            </div>
-          </article>
-          <article class="member" data-operative="" aria-roledescription="slide" aria-label="4 of 4">
-            <div class="member-art"><img src="/assets/img/members/member-04.jpg" alt="Redline member 04, idol visual" loading="lazy" width="390" height="941"></div>
-            <div class="member-info">
-              <span class="member-index">04 / 04</span>
-              <h3 class="member-name is-placeholder">Member Name</h3>
-              <p class="member-role">Position · Specialty <span class="ph">placeholder</span></p>
-              <p class="member-bio is-placeholder">Short, spoiler-free bio goes here. One or two lines on her stage persona and what she brings to an operation.</p>
-            </div>
-          </article>
-
-          <div class="view-toggle" role="group" aria-label="Visual">
-            <button type="button" class="is-on" data-view="stage" aria-pressed="true">Stage</button>
-            <button type="button" data-view="operative" aria-pressed="false">Operative</button>
+      <div class="op-track" data-slider tabindex="0" aria-label="Redline members, scroll sideways">
+        <article class="op-card is-active">
+          <img src="/assets/img/members/member-01.jpg" alt="Headlock, idol visual" loading="lazy" width="410" height="941">
+          <div class="op-body">
+            <span class="op-num">01</span>
+            <p class="op-kicker">Callsign</p>
+            <h3 class="op-name">Headlock</h3>
+            <dl class="op-roles">
+              <div><dt>Stage</dt><dd>Rapper</dd></div>
+              <div><dt>Field</dt><dd>Combat &amp; breaching</dd></div>
+            </dl>
+            <p class="op-bio">Redline's powerhouse. Headlock says what everyone else is thinking, has no patience for red tape, and opens doors that were never meant to open.</p>
           </div>
-          <div class="operative-ph" aria-hidden="true"><span>Operative concept art<br>coming soon</span></div>
-
-          <button class="banner-arrow prev" type="button" aria-label="Previous member">‹</button>
-          <button class="banner-arrow next" type="button" aria-label="Next member">›</button>
-        </div>
-
-        <div class="banner-tabs" role="tablist" aria-label="Choose a member">
-          <button role="tab" aria-selected="true" class="is-active"><img src="/assets/img/members/member-01.jpg" alt="" loading="lazy"><span>01</span></button>
-          <button role="tab" aria-selected="false"><img src="/assets/img/members/member-02.jpg" alt="" loading="lazy"><span>02</span></button>
-          <button role="tab" aria-selected="false"><img src="/assets/img/members/member-03.jpg" alt="" loading="lazy"><span>03</span></button>
-          <button role="tab" aria-selected="false"><img src="/assets/img/members/member-04.jpg" alt="" loading="lazy"><span>04</span></button>
-        </div>
+        </article>
+        <article class="op-card">
+          <img src="/assets/img/members/member-02.jpg" alt="Mamlambo, idol visual" loading="lazy" width="380" height="941">
+          <div class="op-body">
+            <span class="op-num">02</span>
+            <p class="op-kicker">Callsign</p>
+            <h3 class="op-name">Mamlambo</h3>
+            <dl class="op-roles">
+              <div><dt>Stage</dt><dd>Leader &amp; main vocalist</dd></div>
+              <div><dt>Field</dt><dd>Team lead &amp; infiltration</dd></div>
+            </dl>
+            <p class="op-bio">Calculating, commanding and fiercely protective. Mamlambo leads Redline under the spotlight and in the dark, and her sisters always come first.</p>
+          </div>
+        </article>
+        <article class="op-card">
+          <img src="/assets/img/members/member-03.jpg" alt="Mochi, idol visual" loading="lazy" width="360" height="941">
+          <div class="op-body">
+            <span class="op-num">03</span>
+            <p class="op-kicker">Callsign</p>
+            <h3 class="op-name">Mochi</h3>
+            <dl class="op-roles">
+              <div><dt>Stage</dt><dd>Vocalist</dd></div>
+              <div><dt>Field</dt><dd>Hacker &amp; gadgets</dd></div>
+            </dl>
+            <p class="op-bio">Playful, quick and impossible to predict. If it has a keypad, a circuit or a camera, Mochi can make it work for the team.</p>
+          </div>
+        </article>
+        <article class="op-card">
+          <img src="/assets/img/members/member-04.jpg" alt="Velvet, idol visual" loading="lazy" width="390" height="941">
+          <div class="op-body">
+            <span class="op-num">04</span>
+            <p class="op-kicker">Callsign</p>
+            <h3 class="op-name">Velvet</h3>
+            <dl class="op-roles">
+              <div><dt>Stage</dt><dd>Vocalist</dd></div>
+              <div><dt>Field</dt><dd>Intelligence &amp; deception</dd></div>
+            </dl>
+            <p class="op-bio">Elegant, perceptive and hard to read. Velvet notices what others miss and crosses a crowded room without anyone remembering she was there.</p>
+          </div>
+        </article>
       </div>
+      <p class="op-note">Field callsigns shown. Stage names to be announced.</p>
     </section>
 
     <!-- ============ HEAR REDLINE (audio player) ============
@@ -274,9 +304,10 @@
             </div>
           </div>
           <ol class="tracks" data-player-tracks>
-            <li data-src="" data-art=""><button type="button"><span class="n">01</span><span class="t">Track title</span><span class="s">Coming soon</span></button></li>
-            <li data-src="" data-art=""><button type="button"><span class="n">02</span><span class="t">Track title (excerpt)</span><span class="s">Coming soon</span></button></li>
-            <li data-src="" data-art=""><button type="button"><span class="n">03</span><span class="t">Track title (excerpt)</span><span class="s">Coming soon</span></button></li>
+            <li data-src="/assets/audio/after-dark.mp3" data-art="/assets/img/cover-redline.jpg" data-id="after-dark"><button type="button"><span class="n">01</span><span class="t">After Dark</span><span class="s">Intro</span></button></li>
+            <li data-src="/assets/audio/take-it-to-the-redline.mp3" data-art="/assets/img/cover-redline.jpg"><button type="button"><span class="n">02</span><span class="t">Take It to the Redline</span><span class="s">Excerpt</span></button></li>
+            <li data-src="/assets/audio/three-go-in-four-come-out.mp3" data-art="/assets/img/cover-redline.jpg"><button type="button"><span class="n">03</span><span class="t">Three Go In, Four Come Out</span><span class="s">Excerpt</span></button></li>
+            <li data-src="/assets/audio/count-again.mp3" data-art="/assets/img/cover-redline.jpg"><button type="button"><span class="n">04</span><span class="t">Count Again</span><span class="s">Excerpt</span></button></li>
           </ol>
         </div>
         <audio preload="none" data-player-audio></audio>

@@ -70,85 +70,46 @@
     vids.forEach(function (v) { vidObs.observe(v); });
   }
 
-  /* ---------- Meet Redline sliding banner ---------- */
-  var banner = $("[data-banner]");
-  if (banner) {
-    var slides = $$(".member", banner);
-    var tabs = $$(".banner-tabs button", banner);
-    var SLIDE_MS = 7000;
-    var idx = 0, timer = null, view = "stage";
-    banner.style.setProperty("--slide-ms", SLIDE_MS + "ms");
-
-    var updateOperative = function () {
-      var hasArt = !!slides[idx].getAttribute("data-operative");
-      banner.classList.toggle("show-operative-ph", view === "operative" && !hasArt);
+  /* ---------- Meet Redline: vertical cards that slide left ---------- */
+  var track = $("[data-slider]");
+  if (track) {
+    var cards = $$(".op-card", track);
+    var curEl = $("[data-slider-cur]");
+    var active = 0;
+    var pad = function (n) { return ("0" + (n + 1)).slice(-2); };
+    var setActive = function (n, scroll) {
+      n = (n + cards.length) % cards.length;
+      // width of a collapsed card, measured before classes change (cards animate their width)
+      var ref = cards[(n + 1) % cards.length] === cards[active] ? cards[(n + 2) % cards.length] : cards[(n + 1) % cards.length];
+      var baseW = ref.getBoundingClientRect().width;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      active = n;
+      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === n); c.setAttribute("aria-current", i === n ? "true" : "false"); });
+      if (curEl) curEl.textContent = pad(n);
+      if (scroll) {
+        // slide the card to the left edge, using its final position (every card before it is collapsed)
+        var left = cards[0].offsetLeft + n * (baseW + gap) - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+        track.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
+      }
     };
-    var setArt = function (slide) {
-      var img = $(".member-art img", slide);
-      if (!img.dataset.stage) img.dataset.stage = img.getAttribute("src");
-      var op = slide.getAttribute("data-operative");
-      img.src = view === "operative" && op ? op : img.dataset.stage;
-    };
-    var go = function (n) {
-      n = (n + slides.length) % slides.length;
-      if (n === idx) return;
-      var old = slides[idx];
-      old.classList.remove("is-active");
-      old.classList.add("is-leaving");
-      setTimeout(function () { old.classList.remove("is-leaving"); }, 900);
-      idx = n;
-      setArt(slides[idx]);
-      slides[idx].classList.add("is-active");
-      tabs.forEach(function (t, i) {
-        t.classList.toggle("is-active", i === idx);
-        t.setAttribute("aria-selected", i === idx ? "true" : "false");
-      });
-      updateOperative();
-      restart();
-    };
-    var restart = function () {
-      clearTimeout(timer);
-      // restart the tab progress bar animation
-      var a = tabs[idx]; a.classList.remove("is-active"); void a.offsetWidth; a.classList.add("is-active");
-      if (!reduceMotion && !banner.classList.contains("is-paused")) timer = setTimeout(function () { go(idx + 1); }, SLIDE_MS);
-    };
-    tabs.forEach(function (t, i) { t.addEventListener("click", function () { go(i); }); });
-    $(".banner-arrow.prev", banner).addEventListener("click", function () { go(idx - 1); });
-    $(".banner-arrow.next", banner).addEventListener("click", function () { go(idx + 1); });
-    banner.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") go(idx + 1);
-      if (e.key === "ArrowLeft") go(idx - 1);
+    $("[data-slider-prev]").addEventListener("click", function () { setActive(active - 1, true); });
+    $("[data-slider-next]").addEventListener("click", function () { setActive(active + 1, true); });
+    cards.forEach(function (c, i) { c.addEventListener("click", function () { if (i !== active) setActive(i, true); }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); setActive(active + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setActive(active - 1, true); }
     });
-    banner.addEventListener("mouseenter", function () { banner.classList.add("is-paused"); clearTimeout(timer); });
-    banner.addEventListener("mouseleave", function () { banner.classList.remove("is-paused"); restart(); });
-    banner.addEventListener("focusin", function () { banner.classList.add("is-paused"); clearTimeout(timer); });
-
-    // swipe on touch screens
-    var x0 = null;
-    banner.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    banner.addEventListener("touchend", function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
-    });
-
-    $$(".view-toggle button", banner).forEach(function (b) {
-      b.addEventListener("click", function () {
-        view = b.getAttribute("data-view");
-        $$(".view-toggle button", banner).forEach(function (x) {
-          var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        setArt(slides[idx]);
-        updateOperative();
-      });
-    });
-
-    // only auto-advance while the banner is on screen
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) restart(); else clearTimeout(timer);
-      }, { threshold: 0.3 }).observe(banner);
-    } else restart();
+    // when the visitor swipes or drags, the card snapped to the left edge becomes active
+    var settle = null;
+    track.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var edge = track.scrollLeft + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+        var best = 0, bestD = Infinity;
+        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - edge); if (d < bestD) { bestD = d; best = i; } });
+        if (best !== active) setActive(best, false);
+      }, 140);
+    }, { passive: true });
   }
 
   /* ---------- Hear Redline audio player (user-initiated only) ---------- */
@@ -189,6 +150,19 @@
     var first = items.findIndex(function (li) { return li.getAttribute("data-src"); });
     if (first > -1) load(first, false);
     else $(".player-now", player).textContent = "Music coming soon";
+
+    // Hero "Play intro" button drives the same player, so only one song plays at a time
+    var intro = $("[data-intro-play]");
+    if (intro) {
+      var introIdx = items.findIndex(function (li) { return li.getAttribute("data-id") === intro.getAttribute("data-intro-play"); });
+      if (introIdx < 0 || !items[introIdx].getAttribute("data-src")) intro.hidden = true;
+      intro.addEventListener("click", function () {
+        if (current === introIdx) { audio.paused ? audio.play().catch(function () {}) : audio.pause(); }
+        else load(introIdx, true);
+      });
+      var syncIntro = function () { intro.classList.toggle("is-playing", current === introIdx && !audio.paused); };
+      audio.addEventListener("play", syncIntro); audio.addEventListener("pause", syncIntro); audio.addEventListener("emptied", syncIntro);
+    }
 
     toggle.addEventListener("click", function () { audio.paused ? audio.play().catch(function () {}) : audio.pause(); });
     audio.addEventListener("play", function () { player.classList.add("is-playing"); toggle.setAttribute("aria-label", "Pause"); });

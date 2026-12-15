@@ -19,8 +19,14 @@ Hosted on Vercel (Hobby). Every push to `main` goes live; every pull request get
 
 - **Discord / email signup / Steam**: fill in `assets/js/config.js`. Empty values keep the button in "coming soon" mode, and the Steam button in the hero stays hidden until `steamUrl` is set. Never put grant-build links here.
 - **Gameplay clips**: export short silent loops (3 to 8 s, MP4 H.264, about 1280px wide, under ~4 MB), put them in `assets/clips/`, and set `data-src="/assets/clips/name.mp4"` on the matching `<video>` in `index.html`. Clips only load and play while on screen. Change `data-label` on the `.clip` (e.g. "Prototype footage", "In-engine") so prototype footage stays labelled.
-- **Meet Redline**: in each `.member` block, replace the name, role and bio, and remove the `is-placeholder` class and the `placeholder` badge. Swap the image `src` (and the matching thumbnail in `.banner-tabs`) for a turnaround still or render. Set `data-operative="/assets/img/members/x-operative.jpg"` to fill the Operative view with labelled concept art.
-- **Music**: put files in `assets/audio/`, then set `data-src` (and optional `data-art`) on each track `<li>`. Nothing plays until the visitor clicks.
+- **Meet Redline**: one `.op-card` per member (Headlock, Mamlambo, Mochi, Velvet). Edit the callsign, stage/field roles and bio, and swap the image for a tall portrait render (about 2:5) when turnarounds are ready. When stage names are picked, add them and update the note under the cards.
+- **Music**: files live in `assets/audio/`; each track `<li>` has `data-src` and optional `data-art`. Nothing plays until the visitor clicks. The hero "Play intro" button plays the track with `data-id="after-dark"`.
+  Current excerpts (2 s fade in, 4 s fade out, 160 kbps), cut from the full masters:
+  - Take It to the Redline: 3:16 to 3:56
+  - Three Go In, Four Come Out: 3:04 to 3:46
+  - Count Again: 2:16 to 2:56
+  - After Dark: full track (intro)
+  To re-cut: `ffmpeg -ss START -t LENGTH -i master.mp3 -af "afade=t=in:st=0:d=2,afade=t=out:st=LENGTH-4:d=4" -b:a 160k out.mp3`
 - Keep the Mochi capture and the opening POV reveal out of copy and clips.
 
 ## Japanese edition
