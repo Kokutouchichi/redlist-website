@@ -157,9 +157,8 @@
       if (audio.duration) seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
     });
     seek.addEventListener("input", function () { if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration; });
-    audio.addEventListener("ended", function () {
-      for (var k = current + 1; k < items.length; k++) if (items[k].getAttribute("data-src")) return load(k, true);
-    });
+    // Each song stops when it ends: no auto-advance, the listener picks the next clip.
+    audio.addEventListener("ended", function () { audio.currentTime = 0; seek.value = 0; });
   }
 
   /* ---------- email signup ---------- */
