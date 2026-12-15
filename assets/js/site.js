@@ -166,13 +166,32 @@
   if (form) {
     var msg = $("[data-signup-msg]", form);
     var input = $("input[type=email]", form);
-    if (!cfg.signupEndpoint) {
+    if (cfg.emailOctopusFormId && /^[a-f0-9-]{8,64}$/i.test(cfg.emailOctopusFormId)) {
+      // Swap our placeholder inputs for the EmailOctopus embed (styled in the EmailOctopus form editor)
+      $(".signup-row", form).remove();
+      msg.remove();
+      var host = document.createElement("div");
+      host.className = "eo-host";
+      var sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "https://eocampaign1.com/form/" + cfg.emailOctopusFormId + ".js";
+      sc.setAttribute("data-form", cfg.emailOctopusFormId);
+      host.appendChild(sc);
+      // EmailOctopus renders its own <form>, which can't sit inside ours
+      var card = document.createElement("div");
+      card.className = form.className;
+      while (form.firstChild) card.appendChild(form.firstChild);
+      card.appendChild(host);
+      form.replaceWith(card);
+      form = null;
+    }
+    if (form && !cfg.signupEndpoint) {
       input.disabled = true;
       $("button", form).disabled = true;
       form.classList.add("is-pending");
       msg.textContent = "Email signup opens soon. Join the Discord in the meantime.";
     }
-    form.addEventListener("submit", function (e) {
+    if (form) form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!cfg.signupEndpoint) return;
       if (!input.checkValidity()) { msg.className = "signup-msg err"; msg.textContent = "Please enter a valid email."; return; }
