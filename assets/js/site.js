@@ -166,16 +166,17 @@
   if (form) {
     var msg = $("[data-signup-msg]", form);
     var input = $("input[type=email]", form);
-    if (cfg.emailOctopusFormId && /^[a-f0-9-]{8,64}$/i.test(cfg.emailOctopusFormId)) {
-      // Swap our placeholder inputs for the EmailOctopus embed (styled in the EmailOctopus form editor)
+    var eo = /^https:\/\/[a-z0-9.-]+\/form\/([a-f0-9-]{8,64})\.js$/i.exec(cfg.emailOctopusForm || "");
+    if (eo) {
+      // Swap our placeholder inputs for the EmailOctopus embed (restyled in site.css under .eo-host)
       $(".signup-row", form).remove();
       msg.remove();
       var host = document.createElement("div");
       host.className = "eo-host";
       var sc = document.createElement("script");
       sc.async = true;
-      sc.src = "https://eocampaign1.com/form/" + cfg.emailOctopusFormId + ".js";
-      sc.setAttribute("data-form", cfg.emailOctopusFormId);
+      sc.src = eo[0];
+      sc.setAttribute("data-form", eo[1]);
       host.appendChild(sc);
       // EmailOctopus renders its own <form>, which can't sit inside ours
       var card = document.createElement("div");
