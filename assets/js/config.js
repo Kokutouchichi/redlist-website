@@ -10,7 +10,7 @@
  * Never put private grant-build links here: this file is public.
  */
 window.REDLIST_CONFIG = {
-  discordUrl: "",
+  discordUrl: "https://discord.gg/5bmjXf3Zpf",
   signupEndpoint: "",
   steamUrl: ""
 };
