@@ -70,6 +70,28 @@
     vids.forEach(function (v) { vidObs.observe(v); });
   }
 
+  /* ---------- trailer: load YouTube only when the visitor presses play ---------- */
+  $$(".yt[data-yt]").forEach(function (box) {
+    var id = box.getAttribute("data-yt");
+    if (!/^[\w-]{6,20}$/.test(id)) return;
+    var thumb = $(".yt-play img", box);
+    if (thumb) thumb.addEventListener("error", function () {
+      if (thumb.src.indexOf("maxresdefault") > -1) thumb.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    });
+    $(".yt-play", box).addEventListener("click", function () {
+      // stop any song so the trailer audio isn't fighting the player
+      var au = $("[data-player-audio]"); if (au && !au.paused) au.pause();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      f.title = "REDLIST trailer";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.innerHTML = "";
+      box.appendChild(f);
+    });
+  });
+
   /* ---------- Meet Redline: slanted slots that expand to the left ---------- */
   var squad = $("[data-squad]");
   if (squad) {

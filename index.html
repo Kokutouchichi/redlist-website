@@ -45,6 +45,7 @@
       <span>REDLIST</span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#trailer">Trailer</a>
       <a href="#story">Story</a>
       <a href="#gameplay">Gameplay</a>
       <a href="#redline">Meet Redline</a>
@@ -88,6 +89,7 @@
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5 2.6l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.7 16.7 0 0 0 5-2.6c.4-4.3-.7-8-3.2-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
             Join Discord
           </a>
+          <a class="btn btn-ghost btn-lg" href="#trailer">Watch trailer</a>
           <a class="btn btn-ghost btn-lg" href="#follow">Get dev updates</a>
           <a class="btn btn-ghost btn-lg" href="#follow" data-link="steamUrl" data-hide-when-empty>Wishlist on Steam</a>
         </div>
@@ -97,7 +99,7 @@
         <span class="intro-txt"><small>Play the hit single</small>Take It to the Redline</span>
         <span class="intro-eq" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
-      <a class="scroll-cue" href="#story" aria-label="Scroll to gameplay"><span></span></a>
+      <a class="scroll-cue" href="#trailer" aria-label="Scroll to gameplay"><span></span></a>
     </section>
 
     <!-- ============ TICKER ============ -->
@@ -109,6 +111,23 @@
         <span>PROTECT</span><i></i><span>EXTRACT</span><i></i><span>ELIMINATE</span><i></i>
       </div>
     </div>
+
+    <!-- ============ TRAILER ============
+         YouTube video ID goes in data-yt. The video only loads (from youtube-nocookie.com)
+         when the visitor presses play; until then a thumbnail is shown. -->
+    <section class="section trailer" id="trailer" aria-label="Trailer">
+      <div class="section-head">
+        <p class="eyebrow">// Trailer</p>
+        <h2 class="title">Watch the <em>reveal.</em></h2>
+      </div>
+      <div class="yt" data-yt="mbg_e0t_g7c">
+        <button type="button" class="yt-play" aria-label="Play the REDLIST trailer">
+          <img src="https://i.ytimg.com/vi/mbg_e0t_g7c/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+          <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
+          <span class="yt-label">Play trailer</span>
+        </button>
+      </div>
+    </section>
 
     <!-- ============ THE REDLIST (premise) ============ -->
     <section class="section premise" id="story">
