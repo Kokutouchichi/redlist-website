@@ -51,7 +51,9 @@
     $$(".reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- gameplay clips: load + play only while on screen ---------- */
+  /* ---------- gameplay clips: buffer early, play only while on screen ----------
+     Clips start downloading once the rest of the page has loaded, so they are
+     already looping by the time the visitor scrolls to them. */
   $$(".clip video").forEach(function (v) {
     var src = v.getAttribute("data-src");
     if (!src) return;
@@ -59,6 +61,15 @@
     v.closest(".clip").classList.add("has-video");
   });
   var vids = $$(".clip.has-video video");
+  function bufferClips() {
+    vids.forEach(function (v) {
+      if (v.preload === "auto") return;
+      v.preload = "auto";
+      if (v.paused && v.readyState === 0) v.load();
+    });
+  }
+  if (document.readyState === "complete") bufferClips();
+  else window.addEventListener("load", bufferClips);
   if (vids.length && "IntersectionObserver" in window) {
     var vidObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -66,7 +77,7 @@
         if (en.isIntersecting && !reduceMotion) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         else v.pause();
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.1 });
     vids.forEach(function (v) { vidObs.observe(v); });
   }
 
